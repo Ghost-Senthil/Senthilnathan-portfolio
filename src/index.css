@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif-display: "Playfair Display", Georgia, serif;
+  --font-sans-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-navy-bg: #020817;
+  --color-card-bg: #111827;
+  --color-card-surface: #0f172a;
+  --color-neon-green: #80f04a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans-body);
+    background-color: #020817;
+    color: #ffffff;
+  }
+
+  body {
+    background-color: #020817;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-serif-display {
+    font-family: var(--font-serif-display);
+  }
+}
+
+/* Custom subtle dark scrollbar for scrollable resume timeline */
+.resume-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.resume-scroll::-webkit-scrollbar-track {
+  background: #0f172a;
+  border-radius: 9999px;
+}
+
+.resume-scroll::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+
+.resume-scroll::-webkit-scrollbar-thumb:hover {
+  background: #80f04a;
+}
+
+/* Compositor-only slow spin for circular profile ring */
+@keyframes spinRing {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-ring {
+  animation: spinRing 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-spin-ring {
+    animation: none;
+  }
+}
