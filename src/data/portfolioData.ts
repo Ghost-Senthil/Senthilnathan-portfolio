@@ -21,7 +21,8 @@ export interface ExperienceItem {
 
 export interface EducationItem {
   id: string;
-  date: string;
+  date?: string;
+  level: string;
   degree: string;
   institution: string;
   description: string;
@@ -52,28 +53,24 @@ export interface ProjectItem {
 }
 
 export const HERO_PROFILE = {
-  brandTitle: 'Portfolio',
-  defaultName: 'Coding Tiger',
-  subtitle: "I'm Mentor",
+  brandTitle: 'Senthilnathan.',
+  defaultName: 'S. Senthilnathan',
+  subtitle: "I'm an AI & Machine Learning Enthusiast",
   intro:
-    'I craft scalable full-stack web applications, refined user interfaces, and hands-on engineering curricula. Passionate about turning complex architectures into clean, reliable software and empowering developers to ship with confidence.',
+    'Passionate about Artificial Intelligence, Machine Learning, and Data Science. I enjoy building intelligent applications and exploring innovative technologies to solve real-world problems.',
   avatarUrl: '/assets/aistudio/WhatsApp_Image_2026-12-02_at_18.22.45_7be7b181.jpeg',
   socials: [
     {
-      name: 'LinkedIn',
-      href: 'https://www.linkedin.com',
-    },
-    {
-      name: 'YouTube',
-      href: 'https://www.youtube.com',
-    },
-    {
       name: 'GitHub',
-      href: 'https://github.com',
+      href: 'https://github.com/Ghost-Senthil',
+    },
+    {
+      name: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/senthil-nathan-82b238326',
     },
     {
       name: 'Instagram',
-      href: 'https://www.instagram.com',
+      href: 'https://www.instagram.com/___sweety_boy_?fqnt=MTh1cjVtZnQ2MGl1OQ==',
     },
   ],
 };
@@ -125,119 +122,91 @@ export const SERVICES_LIST: ServiceItem[] = [
 
 export const RESUME_COPY = {
   intro:
-    'With over six years across product engineering, interface design, and technical mentorship, I bridge clean code with thoughtful user experience.',
+    'I am a passionate B.Sc. Information Technology student interested in Artificial Intelligence, Machine Learning, and Data Science. I am eager to learn new technologies, build practical projects, and grow into a skilled AI developer. I bring curiosity, dedication, and a strong willingness to improve my technical skills.',
   experience: {
-    heading: 'My Experience',
+    heading: 'Internship Experience',
     description:
-      'Leading full-stack product delivery, mentoring engineering cohorts, and architecting resilient web platforms for startups and education teams.',
+      'My current internship learning experience in Artificial Intelligence and Machine Learning.',
   },
   education: {
-    heading: 'My Education',
+    heading: 'Education',
     description:
-      'Formal computer science foundations paired with specialized coursework in human-computer interaction and distributed web systems.',
+      'Currently in the final year of my B.Sc. Information Technology degree at Pope’s College.',
   },
   skills: {
-    heading: 'My Skills',
+    heading: 'Foundational Skills',
     description:
-      'Core languages, frameworks, and databases I rely on daily to build reliable frontends, APIs, and data-driven platforms.',
+      'Foundational topics I am learning and developing through study and practice.',
   },
   about: {
     heading: 'About Me',
     description:
-      'I am a developer, designer, and technical mentor committed to writing maintainable software and helping engineers level up their craft.',
+      'I am an aspiring AI and Machine Learning developer with a background in Information Technology. I am currently developing my skills through learning and internship experience. My goal is to build intelligent applications and establish a career in the AI industry.',
   },
 };
 
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
     id: 'exp-1',
-    date: '2024 – Present',
-    title: 'Lead Technical Mentor & Full-Stack Architect',
-    company: 'Apex Code Academy',
+    date: 'December 2026 – Present',
+    title: 'AI & Machine Learning Intern',
+    company: 'Digisailor',
     description:
-      'Mentoring 400+ developers across React, TypeScript, Node.js, and SQL system design while leading internal learning platform architecture.',
-  },
-  {
-    id: 'exp-2',
-    date: '2022 – 2024',
-    title: 'Senior Full-Stack Engineer',
-    company: 'Northstar Digital Labs',
-    description:
-      'Architected multi-tenant SaaS dashboards, real-time analytics APIs, and reusable design system primitives serving 80K+ monthly active users.',
-  },
-  {
-    id: 'exp-3',
-    date: '2020 – 2022',
-    title: 'Frontend Developer & UI Specialist',
-    company: 'Brightline Studio',
-    description:
-      'Delivered responsive marketing sites, interactive product prototypes, and accessibility-audited interfaces with 98+ Lighthouse scores.',
-  },
-  {
-    id: 'exp-4',
-    date: '2019 – 2020',
-    title: 'Junior Web Developer',
-    company: 'PixelCraft Interactive',
-    description:
-      'Built custom client portals, REST integrations, and responsive templates using HTML5, CSS3, JavaScript, and Bootstrap.',
+      'Currently pursuing a one-month internship in Artificial Intelligence and Machine Learning at Digisailor. Exploring AI/ML concepts, improving technical knowledge, and gaining practical exposure to industry-oriented learning and projects.',
   },
 ];
 
 export const EDUCATION_ITEMS: EducationItem[] = [
   {
     id: 'edu-1',
-    date: '2021 – 2023',
-    degree: 'Master of Computer Applications (MCA)',
-    institution: 'National Institute of Technology',
+    level: 'Undergraduate · Final Year Student',
+    degree: 'B.Sc. Information Technology',
+    institution: "Pope's College",
     description:
-      'Specialized in distributed web architectures, database optimization, and applied machine learning interfaces.',
+      'Currently pursuing the final year of my undergraduate degree in Information Technology.',
   },
   {
     id: 'edu-2',
-    date: '2017 – 2020',
-    degree: 'B.Sc. in Computer Science',
-    institution: 'Bengaluru City University',
+    level: 'Higher Secondary Education (+1 & +2)',
+    degree: 'PCMB (Physics, Chemistry, Mathematics, Biology)',
+    institution: 'TDTA KGM Higher Secondary School',
     description:
-      'Graduated with honors focusing on algorithms, relational database systems, and software engineering.',
+      'Completed Higher Secondary education with the PCMB subject combination.',
   },
   {
     id: 'edu-3',
-    date: '2020',
-    degree: 'Full-Stack Web Engineering Certification',
-    institution: 'Open Engineering Fellowship',
-    description:
-      'Intensive project-based training in React.js, Node.js, REST API security, and automated testing.',
+    level: 'Secondary School (Classes 9–10)',
+    degree: 'Classes 9–10',
+    institution: 'TDTA KGM Higher Secondary School',
+    description: 'Completed Classes 9 and 10 at the same school.',
   },
   {
     id: 'edu-4',
-    date: '2019',
-    degree: 'UX/UI Design Foundations',
-    institution: 'Interaction Design Studio',
-    description:
-      'Studied visual hierarchy, wireframing, typography systems, and WCAG accessibility guidelines.',
+    level: 'Primary & Middle School (Classes 1–8)',
+    degree: 'Classes 1–8',
+    institution: 'Hindu Middle School',
+    description: 'Completed Classes 1 to 8.',
   },
 ];
 
 export const SKILLS_LIST: SkillItem[] = [
-  {id: 'html5', name: 'HTML5', category: 'Markup'},
-  {id: 'css3', name: 'CSS3', category: 'Styling'},
-  {id: 'javascript', name: 'JavaScript', category: 'Language'},
-  {id: 'sql', name: 'SQL', category: 'Database'},
-  {id: 'python', name: 'Python', category: 'Backend / AI'},
-  {id: 'bootstrap', name: 'Bootstrap', category: 'UI Kit'},
-  {id: 'nodejs', name: 'Node.js', category: 'Runtime'},
-  {id: 'reactjs', name: 'React.js', category: 'Frontend'},
+  {id: 'python', name: 'Python Fundamentals', category: 'Programming · Foundational'},
+  {id: 'ai', name: 'Artificial Intelligence Fundamentals', category: 'AI & Machine Learning · Learning'},
+  {id: 'ml', name: 'Machine Learning Fundamentals', category: 'AI & Machine Learning · Learning'},
+  {id: 'data-science', name: 'Data Science Fundamentals', category: 'AI & Machine Learning · Learning'},
+  {id: 'google-ai-studio', name: 'Google AI Studio', category: 'AI Tools & Development Platforms'},
+  {id: 'antigravity', name: 'Anti Gravity IDE', category: 'AI Tools & Development Platforms'},
+  {id: 'chatgpt', name: 'ChatGPT', category: 'AI Tools & Development Platforms'},
+  {id: 'computer', name: 'Basic Computer Knowledge', category: 'Computer Skills · Foundational'},
 ];
-
 export const ABOUT_DETAILS: AboutDetail[] = [
-  {label: 'Name', value: 'Coding Tiger'},
-  {label: 'Country', value: 'India'},
-  {label: 'Industry', value: 'Software Engineering & Mentorship'},
-  {label: 'Experience', value: '6+ Years'},
-  {label: 'Address', value: 'Bengaluru, Karnataka, India'},
-  {label: 'Availability', value: 'Open for Projects & Mentoring'},
+  {label: 'Name', value: 'S. Senthilnathan'},
+  {label: 'Education', value: 'B.Sc. Information Technology'},
+  {label: 'College', value: 'Pope’s College'},
+  {label: 'Status', value: 'Final Year Student'},
+  {label: 'Internship', value: 'AI & Machine Learning Intern'},
+  {label: 'Company', value: 'Digisailor'},
 ];
-
 export const PROJECTS_LIST: ProjectItem[] = [
   {
     id: 'fullstack-app',
@@ -249,7 +218,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
     techStack: ['React.js', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
     image: '/src/assets/images/project_fullstack_app_1797055740218.jpg',
     liveUrl: 'https://github.com',
-    githubUrl: 'https://github.com',
+    githubUrl: 'https://github.com/Ghost-Senthil',
     highlights: [
       'Real-time task synchronization across team boards',
       'Role-based permissions and audit activity feed',
@@ -266,7 +235,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
     techStack: ['React.js', 'TypeScript', 'Node.js', 'SQL'],
     image: '/src/assets/images/project_saas_website_1797055741335.jpg',
     liveUrl: 'https://github.com',
-    githubUrl: 'https://github.com',
+    githubUrl: 'https://github.com/Ghost-Senthil',
     highlights: [
       'Interactive MRR, churn, and cohort revenue charts',
       'Sub-second filter queries backed by indexed SQL views',
@@ -283,7 +252,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
     techStack: ['Python', 'React.js', 'FastAPI', 'Tailwind CSS'],
     image: '/src/assets/images/project_ai_ml_1797055741407.jpg',
     liveUrl: 'https://github.com',
-    githubUrl: 'https://github.com',
+    githubUrl: 'https://github.com/Ghost-Senthil',
     highlights: [
       'Visual pipeline graph tracking preprocessing to classifier stages',
       'Confusion matrix and F1-score epoch curve diagnostics',
@@ -300,7 +269,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
     techStack: ['React.js', 'CSS3', 'TypeScript', 'Tailwind CSS'],
     image: '/src/assets/images/project_portfolio_site_1797055741867.jpg',
     liveUrl: 'https://github.com',
-    githubUrl: 'https://github.com',
+    githubUrl: 'https://github.com/Ghost-Senthil',
     highlights: [
       'Editorial serif & geometric sans typographic pairing',
       'Keyboard-accessible project carousel and instant CV export',
@@ -313,7 +282,7 @@ export const CONTACT_INFO = {
   heading: "Let's Work Together.",
   intro:
     'Have a web application, UX overhaul, or mentorship cohort in mind? Reach out directly or send a message using the form and I will respond within one business day.',
-  phone: '+91 98765 43210',
-  email: 'hello@codingtiger.dev',
+  phone: '+91 6381755298',
+  email: 'chitra102000@gmail.com',
   country: 'India (Remote Worldwide)',
 };

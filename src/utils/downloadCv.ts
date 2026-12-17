@@ -1,67 +1,247 @@
-import {
-  ABOUT_DETAILS,
-  CONTACT_INFO,
-  EDUCATION_ITEMS,
-  EXPERIENCE_ITEMS,
-  HERO_PROFILE,
-  SKILLS_LIST,
-} from '../data/portfolioData';
+import {jsPDF} from 'jspdf';
+import {CONTACT_INFO, HERO_PROFILE} from '../data/portfolioData';
 
-export function triggerCvDownload(displayName: string): void {
-  const htmlContent = `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>${displayName} — Curriculum Vitae</title>
-  <style>
-    body { font-family: Georgia, serif; max-width: 780px; margin: 40px auto; padding: 0 24px; color: #0f172a; line-height: 1.6; }
-    h1 { margin-bottom: 4px; font-size: 32px; }
-    h2 { border-bottom: 2px solid #80F04A; padding-bottom: 4px; margin-top: 28px; font-size: 20px; }
-    .meta { color: #475569; font-family: system-ui, sans-serif; font-size: 14px; margin-bottom: 20px; }
-    .item { margin-bottom: 16px; }
-    .item-title { font-weight: bold; }
-    .item-sub { color: #334155; font-family: system-ui, sans-serif; font-size: 14px; }
-    p { font-family: system-ui, sans-serif; font-size: 14px; margin: 6px 0 0; }
-  </style>
-</head>
-<body>
-  <h1>${displayName}</h1>
-  <div class="meta">${HERO_PROFILE.subtitle} · ${CONTACT_INFO.email} · ${CONTACT_INFO.phone} · ${CONTACT_INFO.country}</div>
-  <p>${HERO_PROFILE.intro}</p>
+const MAROON: [number, number, number] = [83, 25, 43];
+const INK: [number, number, number] = [43, 39, 40];
+const MUTED: [number, number, number] = [91, 84, 86];
 
-  <h2>Experience</h2>
-  ${EXPERIENCE_ITEMS.map(
-    (exp) => `<div class="item">
-      <div class="item-title">${exp.title} — ${exp.company}</div>
-      <div class="item-sub">${exp.date}</div>
-      <p>${exp.description}</p>
-    </div>`,
-  ).join('')}
+async function loadCircularPortrait(): Promise<string | undefined> {
+  try {
+    const portrait = new Image();
+    portrait.src = HERO_PROFILE.avatarUrl;
+    await new Promise<void>((resolve, reject) => {
+      portrait.onload = () => resolve();
+      portrait.onerror = () => reject(new Error('Profile photo could not be loaded'));
+    });
 
-  <h2>Education</h2>
-  ${EDUCATION_ITEMS.map(
-    (edu) => `<div class="item">
-      <div class="item-title">${edu.degree} — ${edu.institution}</div>
-      <div class="item-sub">${edu.date}</div>
-      <p>${edu.description}</p>
-    </div>`,
-  ).join('')}
+    const side = Math.min(portrait.naturalWidth, portrait.naturalHeight);
+    const canvas = document.createElement('canvas');
+    canvas.width = 480;
+    canvas.height = 480;
+    const context = canvas.getContext('2d');
+    if (!context) return undefined;
 
-  <h2>Core Technical Skills</h2>
-  <p>${SKILLS_LIST.map((s) => s.name).join(' · ')}</p>
+    context.beginPath();
+    context.arc(240, 240, 240, 0, Math.PI * 2);
+    context.clip();
+    const sx = (portrait.naturalWidth - side) / 2;
+    const sy = Math.max(0, (portrait.naturalHeight - side) * 0.12);
+    context.drawImage(portrait, sx, sy, side, side, 0, 0, 480, 480);
+    return canvas.toDataURL('image/jpeg', 0.9);
+  } catch {
+    return undefined;
+  }
+}
 
-  <h2>Profile Details</h2>
-  ${ABOUT_DETAILS.map((d) => `<p><strong>${d.label}:</strong> ${d.value}</p>`).join('')}
-</body>
-</html>`;
+function sectionHeading(
+  pdf: jsPDF,
+  title: string,
+  x: number,
+  y: number,
+  width: number,
+): number {
+  pdf.setTextColor(...MAROON);
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(10);
+  pdf.text(title.toUpperCase(), x, y);
+  pdf.setDrawColor(...MAROON);
+  pdf.setLineWidth(0.45);
+  pdf.line(x, y + 2, x + width, y + 2);
+  return y + 7;
+}
 
-  const blob = new Blob([htmlContent], {type: 'text/html;charset=utf-8'});
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = `${displayName.replace(/\s+/g, '_')}_CV.html`;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+function bodyText(
+  pdf: jsPDF,
+  text: string,
+  x: number,
+  y: number,
+  width: number,
+  fontSize = 8,
+): number {
+  pdf.setTextColor(...INK);
+  pdf.setFont('helvetica', 'normal');
+  pdf.setFontSize(fontSize);
+  const lines = pdf.splitTextToSize(text, width) as string[];
+  pdf.text(lines, x, y, {lineHeightFactor: 1.22});
+  return y + lines.length * fontSize * 0.3528 * 1.22;
+}
+
+function itemText(
+  pdf: jsPDF,
+  title: string,
+  detail: string,
+  x: number,
+  y: number,
+  width: number,
+  fontSize = 8,
+): number {
+  pdf.setTextColor(...INK);
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(fontSize);
+  const titleLines = pdf.splitTextToSize(title, width) as string[];
+  pdf.text(titleLines, x, y, {lineHeightFactor: 1.2});
+  y += titleLines.length * fontSize * 0.3528 * 1.2;
+  y = bodyText(pdf, detail, x, y, width, fontSize - 0.35);
+  return y + 2.3;
+}
+
+function socialLinkText(
+  pdf: jsPDF,
+  label: string,
+  handle: string,
+  url: string,
+  x: number,
+  y: number,
+  width: number,
+): number {
+  const text = `${label}: ${handle}`;
+  pdf.setTextColor(...INK);
+  pdf.setFont('helvetica', 'normal');
+  pdf.setFontSize(7.25);
+  pdf.text(text, x, y);
+  pdf.link(x, y - 2.4, Math.min(width, pdf.getTextWidth(text) + 1), 3.4, {url});
+  return y + 7.1 * 0.3528 * 1.22 + 1.8;
+}
+
+export async function buildResumePdf(displayName: string): Promise<jsPDF> {
+  const pdf = new jsPDF({orientation: 'portrait', unit: 'mm', format: 'a4'});
+  const pageWidth = 210;
+  const pageHeight = 297;
+  const headerHeight = 59;
+  const leftX = 13;
+  const leftWidth = 62;
+  const rightX = 88;
+  const rightWidth = 109;
+
+  pdf.setFillColor(250, 247, 247);
+  pdf.rect(0, headerHeight, 78, pageHeight - headerHeight, 'F');
+  pdf.setFillColor(...MAROON);
+  pdf.rect(0, 0, pageWidth, headerHeight, 'F');
+
+  const portrait = await loadCircularPortrait();
+  if (portrait) {
+    pdf.addImage(portrait, 'JPEG', 13, 12, 35, 35);
+    pdf.setDrawColor(255, 255, 255);
+    pdf.setLineWidth(0.9);
+    pdf.circle(30.5, 29.5, 17.8, 'S');
+  } else {
+    pdf.setFillColor(255, 255, 255);
+    pdf.circle(30.5, 29.5, 17.5, 'F');
+    pdf.setTextColor(...MAROON);
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(17);
+    pdf.text('SS', 30.5, 31, {align: 'center'});
+  }
+
+  pdf.setTextColor(255, 255, 255);
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(25);
+  pdf.text(displayName.replace(/\./g, '').toUpperCase(), 57, 28);
+  pdf.setFont('helvetica', 'normal');
+  pdf.setFontSize(11);
+  pdf.text('Aspiring AI & Machine Learning Developer', 57, 38);
+  pdf.setTextColor(242, 218, 222);
+  pdf.setFontSize(8);
+  pdf.text('ARTIFICIAL INTELLIGENCE  |  MACHINE LEARNING', 57, 46);
+
+  pdf.setDrawColor(224, 212, 214);
+  pdf.setLineWidth(0.35);
+  pdf.line(81.5, 67, 81.5, 285);
+
+  let leftY = sectionHeading(pdf, 'My Contact', leftX, 70, leftWidth);
+  const contactLines = [
+    `Email: ${CONTACT_INFO.email}`,
+    `Phone: ${CONTACT_INFO.phone}`,
+    'Location: Tamil Nadu, India',
+    'Portfolio: Current website',
+  ];
+  contactLines.forEach((line) => {
+    leftY = bodyText(pdf, line, leftX, leftY, leftWidth, 7.25) + 1.8;
+  });
+  const profileHandles: Record<string, string> = {
+    GitHub: 'Ghost-Senthil',
+    LinkedIn: 'senthil-nathan-82b238326',
+    Instagram: '___sweety_boy_',
+  };
+  HERO_PROFILE.socials.forEach((social) => {
+    leftY = socialLinkText(
+      pdf,
+      social.name,
+      profileHandles[social.name] ?? social.name,
+      social.href,
+      leftX,
+      leftY,
+      leftWidth,
+    );
+  });
+
+  leftY += 3;
+  leftY = sectionHeading(pdf, 'Skills & Technology', leftX, leftY, leftWidth);
+  [
+    'Python',
+    'AI & Machine Learning (Learning)',
+    'Google AI Studio',
+    'Anti Gravity IDE',
+    'ChatGPT',
+    'Basic Computer Knowledge',
+  ].forEach((skill) => {
+    pdf.setFillColor(...MAROON);
+    pdf.circle(leftX + 1, leftY - 0.8, 0.65, 'F');
+    leftY = bodyText(pdf, skill, leftX + 4, leftY, leftWidth - 4, 7.5) + 2.2;
+  });
+
+  leftY += 3;
+  leftY = sectionHeading(pdf, 'Education Background', leftX, leftY, leftWidth);
+  const education = [
+    ['Popes College', 'B.Sc. Information Technology · III Year'],
+    ['TDTA KGM HR SEC SCHOOL', 'Higher Secondary (+1 & +2) · PCMB'],
+    ['TDTA KGM HR SEC SCHOOL', 'Classes 9 to 10'],
+    ['HINDU MIDDLE SCHOOL', 'Classes 1 to 8'],
+  ];
+  education.forEach(([school, qualification]) => {
+    leftY = itemText(pdf, school, qualification, leftX, leftY, leftWidth, 7.4);
+  });
+
+  let rightY = sectionHeading(pdf, 'About Me', rightX, 70, rightWidth);
+  rightY = bodyText(
+    pdf,
+    'I am an aspiring Artificial Intelligence and Machine Learning enthusiast, currently developing my skills in AI and ML technologies. I am pursuing my learning journey through practical projects and a one-month AIML internship at Digisailor. I am passionate about learning new technologies and building innovative AI-based applications.',
+    rightX,
+    rightY,
+    rightWidth,
+    8.1,
+  ) + 5;
+
+  rightY = sectionHeading(pdf, 'Professional Experience', rightX, rightY, rightWidth);
+  rightY = itemText(
+    pdf,
+    'AIML Intern · Digisailor',
+    'Duration: 1 Month. Participating in internship learning and gaining practical exposure to Artificial Intelligence and Machine Learning concepts.',
+    rightX,
+    rightY,
+    rightWidth,
+    8.2,
+  ) + 2;
+
+  rightY = sectionHeading(pdf, 'Projects', rightX, rightY, rightWidth);
+  itemText(
+    pdf,
+    'Personal Portfolio Website',
+    'Developer portfolio presenting personal profile, skills, education, internship experience, and selected work. Built with React, TypeScript, and Tailwind CSS.',
+    rightX,
+    rightY,
+    rightWidth,
+    8.2,
+  );
+
+  pdf.setTextColor(...MUTED);
+  pdf.setFont('helvetica', 'normal');
+  pdf.setFontSize(7);
+  pdf.text('S. SENTHILNATHAN  •  CURRICULUM VITAE', 105, 289, {align: 'center'});
+  return pdf;
+}
+
+export async function triggerCvDownload(displayName: string): Promise<void> {
+  const pdf = await buildResumePdf(displayName);
+  pdf.save('S_Senthilnathan_Resume.pdf');
 }

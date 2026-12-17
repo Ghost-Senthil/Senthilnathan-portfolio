@@ -16,24 +16,7 @@ import {HERO_PROFILE} from './data/portfolioData';
 export default function App() {
   const [activeSection, setActiveSection] = useState<string>('home');
   const [selectedService, setSelectedService] = useState<string | null>(null);
-  const [heroName, setHeroName] = useState<string>(() => {
-    try {
-      return (
-        localStorage.getItem('coding_tiger_hero_name') || HERO_PROFILE.defaultName
-      );
-    } catch {
-      return HERO_PROFILE.defaultName;
-    }
-  });
-
-  const handleUpdateHeroName = (nextName: string) => {
-    setHeroName(nextName);
-    try {
-      localStorage.setItem('coding_tiger_hero_name', nextName);
-    } catch {
-      // Ignore storage failures
-    }
-  };
+  const heroName = HERO_PROFILE.defaultName;
 
   const scrollToSection = (sectionId: string) => {
     setActiveSection(sectionId);
@@ -72,15 +55,12 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#020817] text-white flex flex-col">
+    <div className="min-h-screen bg-[#0A0A0A] text-[#F5F5F5] flex flex-col">
       <Header activeSection={activeSection} onNavigate={scrollToSection} />
 
       <main className="flex-1">
         {/* 1. Home Section */}
-        <HeroSection
-          heroName={heroName}
-          onUpdateHeroName={handleUpdateHeroName}
-        />
+        <HeroSection heroName={heroName} />
 
         {/* 2. My Services Section */}
         <ServicesSection onSelectService={handleSelectService} />

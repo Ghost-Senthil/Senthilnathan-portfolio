@@ -1,25 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif-display: "Playfair Display", Georgia, serif;
+  --font-serif-display: "Cormorant Garamond", Georgia, serif;
   --font-sans-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --color-navy-bg: #020817;
-  --color-card-bg: #111827;
-  --color-card-surface: #0f172a;
-  --color-neon-green: #80f04a;
+  --color-navy-bg: #0A0A0A;
+  --color-card-bg: #1A1A1A;
+  --color-card-surface: #1A1A1A;
+  --color-neon-green: #D4AF37;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans-body);
-    background-color: #020817;
-    color: #ffffff;
+    background-color: #0A0A0A;
+    color: #F5F5F5;
   }
 
   body {
-    background-color: #020817;
-    color: #ffffff;
+    background-color: #0A0A0A;
+    color: #F5F5F5;
     overflow-x: hidden;
   }
 
@@ -29,7 +29,23 @@
   .font-serif-display {
     font-family: var(--font-serif-display);
   }
+
+  h1, h2, h3 { letter-spacing: -0.025em; }
 }
+
+::selection { background: #D4AF37; color: #0A0A0A; }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 15% 0%, rgba(212,175,55,.08), transparent 34%), radial-gradient(ellipse at 85% 30%, rgba(255,215,0,.035), transparent 32%);
+}
+
+button, a, article { transition-timing-function: cubic-bezier(.2,.8,.2,1); }
+article:hover { box-shadow: 0 18px 55px rgba(3, 8, 24, .28); }
 
 /* Custom subtle dark scrollbar for scrollable resume timeline */
 .resume-scroll::-webkit-scrollbar {
@@ -37,7 +53,7 @@
 }
 
 .resume-scroll::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: #1A1A1A;
   border-radius: 9999px;
 }
 
@@ -47,8 +63,10 @@
 }
 
 .resume-scroll::-webkit-scrollbar-thumb:hover {
-  background: #80f04a;
+  background: linear-gradient(#D4AF37, #FFD700);
 }
+
+input, textarea { color: #F5F5F5; }
 
 /* Compositor-only slow spin for circular profile ring */
 @keyframes spinRing {

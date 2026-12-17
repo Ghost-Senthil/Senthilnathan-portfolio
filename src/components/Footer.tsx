@@ -10,9 +10,9 @@ export const Footer: React.FC<FooterProps> = ({heroName}) => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-800/80 bg-[#020817] py-8">
+    <footer className="border-t border-[#D4AF37]/20/80 bg-[#0A0A0A] py-8">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p className="text-xs sm:text-sm text-slate-400 text-center sm:text-left">
+        <p className="text-xs sm:text-sm text-[#B0B0B0] text-center sm:text-left">
           &copy; {year} {heroName}. All rights reserved.
         </p>
 
@@ -24,7 +24,7 @@ export const Footer: React.FC<FooterProps> = ({heroName}) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={social.name}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-slate-800 text-slate-400 hover:border-[#80F04A] hover:text-[#80F04A] transition-colors"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#D4AF37]/20 text-[#B0B0B0] hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors"
             >
               <SocialIcon name={social.name} className="w-3.5 h-3.5" />
             </a>

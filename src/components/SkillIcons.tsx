@@ -74,7 +74,7 @@ export const TechLogo: React.FC<{id: string; className?: string}> = ({
         <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
           <rect x="6" y="6" width="36" height="36" rx="4" fill="#F7DF1E" />
           <path
-            fill="#020817"
+            fill="#0A0A0A"
             d="M20.8 33.8c0 2.5-1.5 3.7-3.7 3.7-2 0-3.2-1-3.8-2.3l2.6-1.6c.4.8.9 1.4 1.8 1.4.8 0 1.3-.3 1.3-1.6V24h2.8v9.8zm7.4 3.7c-2.9 0-4.8-1.4-5.7-3.2l2.6-1.5c.7 1.1 1.6 2 3.1 2 1.3 0 2.1-.6 2.1-1.5 0-1.1-.8-1.4-2.3-2.1l-.8-.3c-2.3-1-3.9-2.2-3.9-4.8 0-2.4 1.8-4.2 4.7-4.2 2 0 3.5.7 4.6 2.6l-2.5 1.6c-.6-1-1.2-1.4-2.1-1.4-.9 0-1.5.6-1.5 1.4 0 1 .6 1.4 2.1 2l.8.3c2.7 1.2 4.3 2.3 4.3 5 0 2.9-2.3 4.4-5.4 4.4z"
           />
         </svg>
@@ -120,14 +120,14 @@ export const TechLogo: React.FC<{id: string; className?: string}> = ({
       return (
         <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
           <path
-            fill="#80F04A"
+            fill="#D4AF37"
             d="M24 5L8 14.2v18.6L24 42l16-9.2V14.2L24 5zm0 4.6l12 6.9v13.9l-12 6.9-12-6.9V16.5l12-6.9z"
           />
           <text
             x="24"
             y="28"
             textAnchor="middle"
-            fill="#80F04A"
+            fill="#D4AF37"
             fontSize="11"
             fontWeight="700"
             fontFamily="sans-serif"

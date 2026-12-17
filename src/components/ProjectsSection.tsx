@@ -44,8 +44,8 @@ export const ProjectsSection: React.FC = () => {
     <section id="projects" className="py-16 sm:py-24 scroll-mt-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12 sm:mb-14">
-          <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-white tracking-tight text-balance">
-            Latest <span className="text-[#80F04A]">Projects</span>
+          <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#F5F5F5] tracking-tight text-balance">
+            Latest <span className="text-[#D4AF37]">Projects</span>
           </h2>
         </div>
 
@@ -60,20 +60,20 @@ export const ProjectsSection: React.FC = () => {
                 exit={{opacity: 0, y: -10}}
                 transition={{duration: 0.2}}
               >
-                <div className="font-serif-display text-5xl sm:text-6xl font-bold text-transparent [-webkit-text-stroke:1.5px_#80F04A] tabular-nums mb-4 select-none">
+                <div className="font-serif-display text-5xl sm:text-6xl font-bold text-transparent [-webkit-text-stroke:1.5px_#D4AF37] tabular-nums mb-4 select-none">
                   {currentProject.number}
                 </div>
 
-                <h3 className="font-serif-display text-2xl sm:text-3xl font-bold text-white mb-3 text-balance">
+                <h3 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#F5F5F5] mb-3 text-balance">
                   {currentProject.title}
                 </h3>
 
-                <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-5">
+                <p className="text-[#B0B0B0] text-sm sm:text-base leading-relaxed mb-5">
                   {currentProject.description}
                 </p>
 
                 {/* Unboxed neon green tech stack with middot separators */}
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-medium text-[#80F04A] mb-6">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-medium text-[#D4AF37] mb-6">
                   {currentProject.techStack.map((tech, idx) => (
                     <React.Fragment key={tech}>
                       <span>{tech}</span>
@@ -86,13 +86,13 @@ export const ProjectsSection: React.FC = () => {
                   ))}
                 </div>
 
-                <div className="border-t border-slate-800 pt-6 flex items-center gap-4">
+                <div className="border-t border-[#D4AF37]/15 pt-6 flex items-center gap-4">
                   <button
                     type="button"
                     onClick={() => setPreviewProject(currentProject)}
                     aria-label={`Preview ${currentProject.title}`}
                     title="Website Preview"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#111827] border border-slate-700 text-white text-sm font-medium hover:bg-[#80F04A] hover:text-[#020817] hover:border-[#80F04A] transition-all duration-200 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80F04A] cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1A1A1A] border border-[#D4AF37]/25 text-[#F5F5F5] text-sm font-medium hover:bg-[#D4AF37] hover:text-[#0A0A0A] hover:border-[#D4AF37] transition-all duration-200 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] cursor-pointer"
                   >
                     <span>Live Preview</span>
                     <ArrowUpRight className="w-4 h-4" />
@@ -104,7 +104,7 @@ export const ProjectsSection: React.FC = () => {
                     rel="noopener noreferrer"
                     aria-label={`${currentProject.title} GitHub repository`}
                     title="GitHub Repository"
-                    className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#111827] border border-slate-700 text-white hover:bg-[#80F04A] hover:text-[#020817] hover:border-[#80F04A] transition-all duration-200 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80F04A]"
+                    className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#1A1A1A] border border-[#D4AF37]/25 text-[#F5F5F5] hover:bg-[#D4AF37] hover:text-[#0A0A0A] hover:border-[#D4AF37] transition-all duration-200 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
                   >
                     <SocialIcon name="GitHub" className="w-5 h-5" />
                   </a>
@@ -115,7 +115,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Right Column: Large Project Preview Image & Circular Carousel Arrows */}
           <div className="lg:col-span-7 order-1 lg:order-2">
-            <div className="relative rounded-2xl overflow-hidden bg-[#111827] border border-slate-800 aspect-[16/10] shadow-2xl">
+            <div className="relative rounded-2xl overflow-hidden bg-[#1A1A1A] border border-[#D4AF37]/15 aspect-[16/10] shadow-2xl">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentProject.id}
@@ -126,11 +126,11 @@ export const ProjectsSection: React.FC = () => {
                   className="w-full h-full"
                 >
                   {failedImages[currentProject.id] ? (
-                    <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#0F172A] to-[#020817] p-8 text-center">
-                      <span className="font-serif-display text-4xl font-bold text-[#80F04A] tabular-nums mb-2">
+                    <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#1A1A1A] to-[#0A0A0A] p-8 text-center">
+                      <span className="font-serif-display text-4xl font-bold text-[#D4AF37] tabular-nums mb-2">
                         {currentProject.number}
                       </span>
-                      <span className="font-serif-display text-xl text-white">
+                      <span className="font-serif-display text-xl text-[#F5F5F5]">
                         {currentProject.title}
                       </span>
                     </div>
@@ -164,12 +164,12 @@ export const ProjectsSection: React.FC = () => {
                     aria-label={`View project ${proj.number}: ${proj.title}`}
                     className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
                       idx === activeIndex
-                        ? 'w-7 bg-[#80F04A]'
+                        ? 'w-7 bg-[#D4AF37]'
                         : 'w-2.5 bg-slate-700 hover:bg-slate-500'
                     }`}
                   />
                 ))}
-                <span className="ml-3 text-xs sm:text-sm text-slate-400 tabular-nums">
+                <span className="ml-3 text-xs sm:text-sm text-[#B0B0B0] tabular-nums">
                   {currentProject.number} / 0{total}
                 </span>
               </div>
@@ -179,7 +179,7 @@ export const ProjectsSection: React.FC = () => {
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous project"
-                  className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#111827] border border-slate-700 text-white hover:border-[#80F04A] hover:text-[#80F04A] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80F04A] cursor-pointer"
+                  className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#1A1A1A] border border-[#D4AF37]/25 text-[#F5F5F5] hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] cursor-pointer"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
@@ -187,7 +187,7 @@ export const ProjectsSection: React.FC = () => {
                   type="button"
                   onClick={handleNext}
                   aria-label="Next project"
-                  className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#111827] border border-slate-700 text-white hover:border-[#80F04A] hover:text-[#80F04A] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80F04A] cursor-pointer"
+                  className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#1A1A1A] border border-[#D4AF37]/25 text-[#F5F5F5] hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] cursor-pointer"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
@@ -207,17 +207,17 @@ export const ProjectsSection: React.FC = () => {
           onClick={() => setPreviewProject(null)}
         >
           <div
-            className="relative w-full max-w-3xl bg-[#0F172A] border border-slate-800 rounded-2xl overflow-hidden shadow-2xl"
+            className="relative w-full max-w-3xl bg-[#1A1A1A] border border-[#D4AF37]/15 rounded-2xl overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#D4AF37]/15">
               <div>
-                <span className="text-xs font-medium text-[#80F04A] tabular-nums">
+                <span className="text-xs font-medium text-[#D4AF37] tabular-nums">
                   Project {previewProject.number} · {previewProject.category}
                 </span>
                 <h4
                   id="preview-modal-title"
-                  className="font-serif-display text-xl sm:text-2xl font-bold text-white"
+                  className="font-serif-display text-xl sm:text-2xl font-bold text-[#F5F5F5]"
                 >
                   {previewProject.title}
                 </h4>
@@ -226,16 +226,16 @@ export const ProjectsSection: React.FC = () => {
                 type="button"
                 onClick={() => setPreviewProject(null)}
                 aria-label="Close project preview"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#111827] border border-slate-700 text-slate-300 hover:text-white hover:border-[#80F04A] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#1A1A1A] border border-[#D4AF37]/25 text-[#B0B0B0] hover:text-[#F5F5F5] hover:border-[#D4AF37] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
-              <div className="rounded-xl overflow-hidden border border-slate-800 bg-[#020817] aspect-[16/9]">
+              <div className="rounded-xl overflow-hidden border border-[#D4AF37]/15 bg-[#0A0A0A] aspect-[16/9]">
                 {failedImages[previewProject.id] ? (
-                  <div className="w-full h-full flex items-center justify-center text-slate-400">
+                  <div className="w-full h-full flex items-center justify-center text-[#B0B0B0]">
                     {previewProject.title}
                   </div>
                 ) : (
@@ -248,12 +248,12 @@ export const ProjectsSection: React.FC = () => {
                 )}
               </div>
 
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              <p className="text-[#B0B0B0] text-sm sm:text-base leading-relaxed">
                 {previewProject.description}
               </p>
 
               <div className="space-y-2">
-                <div className="text-xs font-semibold text-slate-400">
+                <div className="text-xs font-semibold text-[#B0B0B0]">
                   Key Deliverables
                 </div>
                 <ul className="space-y-2">
@@ -262,15 +262,15 @@ export const ProjectsSection: React.FC = () => {
                       key={highlight}
                       className="flex items-start gap-2.5 text-sm text-slate-200"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-[#80F04A] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
                       <span>{highlight}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800">
-                <div className="text-sm font-medium text-[#80F04A]">
+              <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-[#D4AF37]/15">
+                <div className="text-sm font-medium text-[#D4AF37]">
                   {previewProject.techStack.join(' · ')}
                 </div>
                 <div className="flex items-center gap-3">
@@ -278,7 +278,7 @@ export const ProjectsSection: React.FC = () => {
                     href={previewProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#111827] border border-slate-700 text-white text-sm font-medium hover:border-[#80F04A] hover:text-[#80F04A] transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1A1A1A] border border-[#D4AF37]/25 text-[#F5F5F5] text-sm font-medium hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors"
                   >
                     <SocialIcon name="GitHub" className="w-4 h-4" />
                     <span>GitHub</span>
@@ -287,7 +287,7 @@ export const ProjectsSection: React.FC = () => {
                     href={previewProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#80F04A] text-[#020817] text-sm font-semibold hover:bg-[#93f564] transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#D4AF37] text-[#0A0A0A] text-sm font-semibold hover:bg-[#FFD700] transition-colors"
                   >
                     <span>Visit Site</span>
                     <ExternalLink className="w-4 h-4" />
